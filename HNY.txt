@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at bottom, #020111, #000000);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        font-family: 'Segoe UI', sans-serif;
+        color: #fff;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 3rem;
+        animation: glow 2s infinite alternate;
+    }
+
+    h2 {
+        font-size: 5rem;
+        color: gold;
+        margin: 10px 0;
+        animation: pop 1.5s infinite ease-in-out;
+    }
+
+    p {
+        font-size: 1.3rem;
+        opacity: 0.95;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 15px gold; }
+        to { text-shadow: 0 0 40px orange; }
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.85); }
+        50% { transform: scale(1.15); }
+        100% { transform: scale(1); }
+    }
+
+    .firework {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        animation: explode 2s ease-out forwards;
+        box-shadow:
+            0 0 20px gold,
+            0 0 40px orange,
+            0 0 60px red;
+    }
+
+    @keyframes explode {
+        0% {
+            transform: scale(0);
+            opacity: 1;
+        }
+        100% {
+            transform: scale(60);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+    <div>
+        <h1>🎉 Happy New Year 🎉</h1>
+        <h2>2026</h2>
+        <p>Wishing You Happiness, Success & Prosperity ✨</p>
+    </div>
+
+<script>
+    function createFirework() {
+        const fw = document.createElement("div");
+        fw.className = "firework";
+
+        const colors = ["gold", "orange", "red", "cyan", "lime", "magenta"];
+        fw.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+        fw.style.left = Math.random() * 100 + "vw";
+        fw.style.top = Math.random() * 100 + "vh";
+
+        document.body.appendChild(fw);
+
+        setTimeout(() => fw.remove(), 2000);
+    }
+
+    setInterval(createFirework, 200);
+</script>
+</body>
+</html>
